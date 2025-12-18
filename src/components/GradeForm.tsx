@@ -94,7 +94,7 @@ export default function GradeForm() {
 
             if (error) throw error
 
-            setMessage({ text: 'Note enregistrée avec succès ! ', type: 'success' })
+            setMessage({ text: 'Note enregistrée avec succès !', type: 'success' })
             setGrade('')
             setSubject('')
             setClassAverage('')
@@ -191,12 +191,30 @@ export default function GradeForm() {
         setSavedGrades(savedGrades.filter(g => g.id !== id))
     }
 
+    const downloadTemplate = () => {
+        const template = `student_pathway;year_level;term;subject_type;subject;grade;class_average;lowest_grade;highest_grade
+Générale;Première;Trimestre 1;commune;Français;14.5;12.3;7;18
+Générale;Première;Trimestre 1;specialite;Mathématiques;16.2;13.5;8;19
+Générale;Terminale;Trimestre 1;specialite;Sciences de l'ingénieur;13.8;12.0;6;17
+Générale;Terminale;Trimestre 2;commune;LVA;12.0;11.5;7;16`
+
+        const blob = new Blob([template], { type: 'text/csv;charset=utf-8;' })
+        const link = document.createElement('a')
+        const url = URL.createObjectURL(blob)
+        link.setAttribute('href', url)
+        link.setAttribute('download', 'template-notes.csv')
+        link.style.visibility = 'hidden'
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+    }
+
     return (
         <div>
             <div style={{ marginBottom: '2rem' }}>
-                <p style={{ 
-                    fontSize: '0.9375rem', 
-                    color: 'var(--text-secondary)', 
+                <p style={{
+                    fontSize: '0.9375rem',
+                    color: 'var(--text-secondary)',
                     margin: '0 0 1.5rem 0',
                     lineHeight: '1.6'
                 }}>
@@ -204,11 +222,11 @@ export default function GradeForm() {
                 </p>
             </div>
 
-            <div style={{ 
-                marginBottom: '2.5rem', 
-                padding: '1.5rem', 
-                border: '1.5px dashed var(--border)', 
-                borderRadius: 'var(--radius-md)', 
+            <div style={{
+                marginBottom: '2.5rem',
+                padding: '1.5rem',
+                border: '1.5px dashed var(--border)',
+                borderRadius: 'var(--radius-md)',
                 background: 'var(--bg-secondary)',
                 backdropFilter: 'blur(10px)'
             }}>
@@ -221,11 +239,49 @@ export default function GradeForm() {
                         accept=".csv"
                         onChange={(e) => e.target.files?.[0] && handleImport(e.target.files[0])}
                         disabled={importing}
-                        style={{ 
+                        style={{
                             padding: '0.75rem',
                             cursor: importing ? 'not-allowed' : 'pointer'
                         }}
                     />
+                    <button
+                        type="button"
+                        onClick={downloadTemplate}
+                        className="btn-secondary"
+                        style={{
+                            padding: '0.75rem 1.5rem',
+                            fontSize: '0.9375rem',
+                            fontWeight: '600',
+                            background: 'var(--bg-secondary)',
+                            border: '1.5px solid var(--border)',
+                            borderRadius: 'var(--radius-md)',
+                            color: 'var(--text-primary)',
+                            cursor: 'pointer',
+                            transition: 'all 0.2s ease',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                        }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.background = 'var(--primary)'
+                            e.currentTarget.style.borderColor = 'var(--primary)'
+                            e.currentTarget.style.color = 'white'
+                            e.currentTarget.style.transform = 'translateY(-2px)'
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.background = 'var(--bg-secondary)'
+                            e.currentTarget.style.borderColor = 'var(--border)'
+                            e.currentTarget.style.color = 'var(--text-primary)'
+                            e.currentTarget.style.transform = 'translateY(0)'
+                        }}
+                    >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Télécharger le template
+                    </button>
                 </div>
                 {importMessage && (
                     <motion.div
@@ -331,12 +387,12 @@ export default function GradeForm() {
                 </button>
 
                 {message && (
-                    <motion.div 
-                        initial={{ opacity: 0, scale: 0.95 }} 
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         className={message.type === 'success' ? 'status-success' : 'status-error'}
-                        style={{ 
-                            marginTop: '1rem', 
+                        style={{
+                            marginTop: '1rem',
                             padding: '1rem',
                             display: 'flex',
                             alignItems: 'center',
@@ -371,8 +427,8 @@ export default function GradeForm() {
                         <p>Chargement...</p>
                     </div>
                 ) : savedGrades.length === 0 ? (
-                    <div style={{ 
-                        textAlign: 'center', 
+                    <div style={{
+                        textAlign: 'center',
                         padding: '3rem',
                         background: 'var(--bg-secondary)',
                         borderRadius: 'var(--radius-lg)',
@@ -383,18 +439,18 @@ export default function GradeForm() {
                 ) : (
                     <div style={{ display: 'grid', gap: '1rem', marginTop: '1rem' }}>
                         {savedGrades.map((g) => (
-                            <motion.div 
-                                key={g.id} 
-                                initial={{ opacity: 0, y: 10 }} 
+                            <motion.div
+                                key={g.id}
+                                initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                style={{ 
-                                    background: 'var(--bg-primary)', 
-                                    padding: '1.5rem', 
-                                    borderRadius: 'var(--radius-lg)', 
+                                style={{
+                                    background: 'var(--bg-primary)',
+                                    padding: '1.5rem',
+                                    borderRadius: 'var(--radius-lg)',
                                     border: '1px solid var(--border)',
-                                    display: 'grid', 
-                                    gridTemplateColumns: '1.5fr 1fr 1fr 1fr 1fr 1fr auto', 
-                                    gap: '1.5rem', 
+                                    display: 'grid',
+                                    gridTemplateColumns: '1.5fr 1fr 1fr 1fr 1fr 1fr auto',
+                                    gap: '1.5rem',
                                     alignItems: 'center',
                                     transition: 'all 0.3s ease',
                                     position: 'relative'
@@ -424,10 +480,10 @@ export default function GradeForm() {
                                 </div>
                                 <div style={{ textAlign: 'center' }}>
                                     <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Ma note</p>
-                                    <p style={{ 
-                                        margin: '0.5rem 0 0 0', 
-                                        fontSize: '1.5rem', 
-                                        fontWeight: '700', 
+                                    <p style={{
+                                        margin: '0.5rem 0 0 0',
+                                        fontSize: '1.5rem',
+                                        fontWeight: '700',
                                         color: g.grade >= 10 ? 'var(--success-light)' : 'var(--error-light)'
                                     }}>
                                         {g.grade}/20
@@ -451,15 +507,15 @@ export default function GradeForm() {
                                         {g.highest_grade !== null && g.highest_grade !== undefined ? `${g.highest_grade}/20` : '—'}
                                     </p>
                                 </div>
-                                <button 
-                                    onClick={() => deleteGrade(g.id)} 
-                                    style={{ 
-                                        padding: '0.625rem 1rem', 
-                                        fontSize: '0.875rem', 
-                                        background: 'rgba(239, 68, 68, 0.2)', 
-                                        border: '1px solid rgba(239, 68, 68, 0.3)', 
-                                        borderRadius: 'var(--radius-lg)', 
-                                        color: 'var(--error-light)', 
+                                <button
+                                    onClick={() => deleteGrade(g.id)}
+                                    style={{
+                                        padding: '0.625rem 1rem',
+                                        fontSize: '0.875rem',
+                                        background: 'rgba(239, 68, 68, 0.2)',
+                                        border: '1px solid rgba(239, 68, 68, 0.3)',
+                                        borderRadius: 'var(--radius-lg)',
+                                        color: 'var(--error-light)',
                                         cursor: 'pointer',
                                         fontWeight: '600',
                                         transition: 'all 0.2s ease'

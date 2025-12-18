@@ -170,7 +170,7 @@ export default function LyceeSelector({ onSelect, selectedLycee, required = fals
                                     {lycee.Nom_etablissement}
                                 </div>
                                 <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                                    📍 {lycee.Nom_commune} ({lycee.Libelle_departement})
+                                    {lycee.Nom_commune} ({lycee.Libelle_departement})
                                 </div>
                                 <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
                                     {lycee.Type_etablissement} • {lycee.Statut_public_prive}
@@ -194,7 +194,7 @@ export default function LyceeSelector({ onSelect, selectedLycee, required = fals
                         gap: '0.75rem'
                     }}
                 >
-                    <span style={{ fontSize: '1.25rem' }}>✓</span>
+                    <span style={{ fontSize: '1.25rem' }}></span>
                     <div style={{ flex: 1 }}>
                         <div style={{ fontWeight: '600', color: 'var(--success-light)', marginBottom: '0.25rem' }}>
                             Lycée sélectionné

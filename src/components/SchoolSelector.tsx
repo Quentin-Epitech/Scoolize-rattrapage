@@ -248,16 +248,16 @@ export default function SchoolSelector() {
 
     const getWishesLocations = useMemo(() => {
         return savedWishes.map(wish => {
-          
-            const matchingSchool = schools.find(s => 
+
+            const matchingSchool = schools.find(s =>
                 s['Nom de l\'établissement'] === wish.school_name &&
                 s['Commune'] === wish.city
             )
-            
+
             const location = parseLocation(matchingSchool?.['Localisation'])
-            
+
             if (!location) return null
-            
+
             return {
                 school_name: wish.school_name,
                 program_name: wish.program_name,
@@ -271,9 +271,9 @@ export default function SchoolSelector() {
     return (
         <div>
             <div style={{ marginBottom: '2rem' }}>
-                <p style={{ 
-                    fontSize: '0.9375rem', 
-                    color: 'var(--text-secondary)', 
+                <p style={{
+                    fontSize: '0.9375rem',
+                    color: 'var(--text-secondary)',
                     margin: '0 0 1.5rem 0',
                     lineHeight: '1.6'
                 }}>
@@ -281,9 +281,9 @@ export default function SchoolSelector() {
                 </p>
             </div>
 
-            <div style={{ 
-                marginBottom: '2rem', 
-                padding: '1.25rem', 
+            <div style={{
+                marginBottom: '2rem',
+                padding: '1.25rem',
                 background: 'var(--bg-secondary)',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--border)'
@@ -312,16 +312,16 @@ export default function SchoolSelector() {
             </div>
 
             <div style={{ marginBottom: '2rem', position: 'relative' }}>
-                <input 
-                    type="text" 
-                    placeholder="Rechercher une école, une ville, une formation..." 
-                    value={searchTerm} 
-                    onChange={(e) => setSearchTerm(e.target.value)} 
-                    style={{ 
+                <input
+                    type="text"
+                    placeholder="Rechercher une école, une ville, une formation..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    style={{
                         width: '100%',
                         paddingLeft: '3rem',
                         fontSize: '1rem'
-                    }} 
+                    }}
                 />
                 <div style={{
                     position: 'absolute',
@@ -357,18 +357,18 @@ export default function SchoolSelector() {
                     const compatibility = computeCompatibility(school)
                     const isSelected = selectedSchools.includes(school)
                     return (
-                        <motion.div 
-                            key={index} 
-                            initial={{ opacity: 0, y: 10 }} 
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            style={{ 
-                                background: isSelected ? 'rgba(46, 125, 50, 0.08)' : 'var(--bg-primary)', 
-                                padding: '1.5rem', 
-                                borderRadius: 'var(--radius-lg)', 
-                                border: `1.5px solid ${isSelected ? 'var(--success)' : 'var(--border)'}`, 
-                                display: 'flex', 
-                                justifyContent: 'space-between', 
+                            style={{
+                                background: isSelected ? 'rgba(46, 125, 50, 0.08)' : 'var(--bg-primary)',
+                                padding: '1.5rem',
+                                borderRadius: 'var(--radius-lg)',
+                                border: `1.5px solid ${isSelected ? 'var(--success)' : 'var(--border)'}`,
+                                display: 'flex',
+                                justifyContent: 'space-between',
                                 alignItems: 'center',
                                 gap: '1.5rem',
                                 transition: 'all 0.15s ease',
@@ -401,38 +401,38 @@ export default function SchoolSelector() {
                                     {school['Commune']} ({school['Département']})
                                 </p>
                             </div>
-                            <div style={{ 
-                                textAlign: 'center', 
+                            <div style={{
+                                textAlign: 'center',
                                 marginRight: '1rem',
                                 minWidth: '100px'
                             }}>
                                 <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                                     Compatibilité
                                 </p>
-                                <p style={{ 
-                                    margin: '0.5rem 0 0 0', 
-                                    fontSize: '1.75rem', 
-                                    fontWeight: '700', 
-                                    color: compatibility !== null && compatibility >= 70 ? 'var(--success-light)' : 
-                                           compatibility !== null && compatibility >= 50 ? 'var(--primary-light)' : 
-                                           compatibility !== null ? 'var(--warning)' : 'var(--text-tertiary)'
+                                <p style={{
+                                    margin: '0.5rem 0 0 0',
+                                    fontSize: '1.75rem',
+                                    fontWeight: '700',
+                                    color: compatibility !== null && compatibility >= 70 ? 'var(--success-light)' :
+                                        compatibility !== null && compatibility >= 50 ? 'var(--primary-light)' :
+                                            compatibility !== null ? 'var(--warning)' : 'var(--text-tertiary)'
                                 }}>
                                     {compatibility !== null ? `${compatibility}%` : '—'}
                                 </p>
                             </div>
-                            <button 
-                                className="btn-secondary" 
-                                onClick={() => toggleSelection(school)} 
-                                style={{ 
-                                    background: isSelected ? 'var(--success)' : 'transparent', 
-                                    borderColor: isSelected ? 'var(--success)' : 'var(--border)', 
+                            <button
+                                className="btn-secondary"
+                                onClick={() => toggleSelection(school)}
+                                style={{
+                                    background: isSelected ? 'var(--success)' : 'transparent',
+                                    borderColor: isSelected ? 'var(--success)' : 'var(--border)',
                                     color: isSelected ? 'white' : 'var(--text-secondary)',
                                     whiteSpace: 'nowrap',
                                     padding: '0.75rem 1.5rem',
                                     fontWeight: 600
                                 }}
                             >
-                                {isSelected ? '✓ Sélectionné' : 'Choisir'}
+                                {isSelected ? 'Sélectionné' : 'Choisir'}
                             </button>
                         </motion.div>
                     )
@@ -440,13 +440,13 @@ export default function SchoolSelector() {
             </div>
 
             {selectedSchools.length > 0 && (
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    style={{ 
-                        marginTop: '2.5rem', 
-                        borderTop: '1px solid var(--border)', 
-                        paddingTop: '2rem' 
+                    style={{
+                        marginTop: '2.5rem',
+                        borderTop: '1px solid var(--border)',
+                        paddingTop: '2rem'
                     }}
                 >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
@@ -457,14 +457,14 @@ export default function SchoolSelector() {
                     </div>
                     <div style={{ display: 'grid', gap: '0.75rem', marginBottom: '1.5rem' }}>
                         {selectedSchools.map((s, i) => (
-                            <div 
-                                key={i} 
-                                style={{ 
-                                    padding: '1rem 1.25rem', 
+                            <div
+                                key={i}
+                                style={{
+                                    padding: '1rem 1.25rem',
                                     background: 'var(--bg-secondary)',
                                     borderRadius: 'var(--radius-lg)',
                                     border: '1px solid var(--border)',
-                                    display: 'flex', 
+                                    display: 'flex',
                                     justifyContent: 'space-between',
                                     alignItems: 'center',
                                     gap: '1rem'
@@ -476,14 +476,14 @@ export default function SchoolSelector() {
                                         {s['Nom long de la formation']}
                                     </p>
                                 </div>
-                                <button 
-                                    onClick={() => toggleSelection(s)} 
-                                    style={{ 
-                                        padding: '0.5rem 0.75rem', 
-                                        fontSize: '0.875rem', 
-                                        background: 'rgba(239, 68, 68, 0.2)', 
-                                        border: '1px solid rgba(239, 68, 68, 0.3)', 
-                                        borderRadius: 'var(--radius-lg)', 
+                                <button
+                                    onClick={() => toggleSelection(s)}
+                                    style={{
+                                        padding: '0.5rem 0.75rem',
+                                        fontSize: '0.875rem',
+                                        background: 'rgba(239, 68, 68, 0.2)',
+                                        border: '1px solid rgba(239, 68, 68, 0.3)',
+                                        borderRadius: 'var(--radius-lg)',
                                         color: 'var(--error-light)',
                                         cursor: 'pointer',
                                         fontWeight: '600',
@@ -500,7 +500,7 @@ export default function SchoolSelector() {
                                         e.currentTarget.style.color = 'var(--error-light)'
                                     }}
                                 >
-                                    ✕
+                                    X
                                 </button>
                             </div>
                         ))}
@@ -549,8 +549,8 @@ export default function SchoolSelector() {
                         <p>Chargement...</p>
                     </div>
                 ) : savedWishes.length === 0 ? (
-                    <div style={{ 
-                        textAlign: 'center', 
+                    <div style={{
+                        textAlign: 'center',
                         padding: '3rem',
                         background: 'var(--bg-secondary)',
                         borderRadius: 'var(--radius-lg)',
@@ -569,109 +569,109 @@ export default function SchoolSelector() {
                             </div>
                         )}
                         <div style={{ display: 'grid', gap: '1rem' }}>
-                        {savedWishes.map((wish, index) => {
-                            const compatibility = computeCompatibility({
-                                'Identifiant de l\'établissement': '',
-                                'Nom de l\'établissement': wish.school_name,
-                                'Commune': wish.city,
-                                'Département': '',
-                                'Nom long de la formation': wish.program_name,
-                                'Lien vers la fiche formation': ''
-                            })
-                            return (
-                                <motion.div 
-                                    key={wish.id} 
-                                    initial={{ opacity: 0, y: 10 }} 
-                                    animate={{ opacity: 1, y: 0 }}
-                                    style={{ 
-                                        background: 'var(--bg-primary)', 
-                                        padding: '1.5rem', 
-                                        borderRadius: 'var(--radius-lg)', 
-                                        border: '1px solid var(--border)', 
-                                        display: 'flex', 
-                                        justifyContent: 'space-between', 
-                                        alignItems: 'flex-start', 
-                                        gap: '1.5rem', 
-                                        flexWrap: 'wrap',
-                                        transition: 'all 0.3s ease'
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.background = 'var(--bg-secondary)'
-                                        e.currentTarget.style.borderColor = 'var(--primary)'
-                                        e.currentTarget.style.boxShadow = 'var(--shadow-sm)'
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.background = 'var(--bg-primary)'
-                                        e.currentTarget.style.borderColor = 'var(--border)'
-                                        e.currentTarget.style.transform = 'translateY(0)'
-                                        e.currentTarget.style.boxShadow = 'none'
-                                    }}
-                                >
-                                    <div style={{ flex: 1 }}>
-                                        <div style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                            <span className="badge" style={{ 
-                                                background: 'var(--primary)',
-                                                color: 'white',
-                                                border: 'none'
-                                            }}>
-                                                Vœu {index + 1}
-                                            </span>
-                                        </div>
-                                        <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', color: 'var(--text-primary)' }}>
-                                            {wish.school_name}
-                                        </h4>
-                                        <p style={{ margin: '0 0 0.5rem 0', color: 'var(--primary-light)', fontSize: '0.95rem', fontWeight: 500 }}>
-                                            {wish.program_name}
-                                        </p>
-                                        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                                            {wish.city}
-                                        </p>
-                                    </div>
-                                    <div style={{ textAlign: 'center', minWidth: '120px' }}>
-                                        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                                            Compatibilité
-                                        </p>
-                                        <p style={{ 
-                                            margin: '0.5rem 0 0 0', 
-                                            fontSize: '1.75rem', 
-                                            fontWeight: 700, 
-                                            color: compatibility !== null && compatibility >= 70 ? 'var(--success-light)' : 
-                                                   compatibility !== null && compatibility >= 50 ? 'var(--primary-light)' : 
-                                                   compatibility !== null ? 'var(--warning)' : 'var(--text-tertiary)'
-                                        }}>
-                                            {compatibility !== null ? `${compatibility}%` : '—'}
-                                        </p>
-                                    </div>
-                                    <button 
-                                        onClick={() => deleteWish(wish.id)} 
-                                        style={{ 
-                                            padding: '0.625rem 1rem', 
-                                            fontSize: '0.875rem', 
-                                            background: 'rgba(239, 68, 68, 0.2)', 
-                                            border: '1px solid rgba(239, 68, 68, 0.3)', 
-                                            borderRadius: 'var(--radius-lg)', 
-                                            color: 'var(--error-light)', 
-                                            cursor: 'pointer', 
-                                            fontWeight: '600',
-                                            transition: 'all 0.2s ease',
-                                            whiteSpace: 'nowrap'
+                            {savedWishes.map((wish, index) => {
+                                const compatibility = computeCompatibility({
+                                    'Identifiant de l\'établissement': '',
+                                    'Nom de l\'établissement': wish.school_name,
+                                    'Commune': wish.city,
+                                    'Département': '',
+                                    'Nom long de la formation': wish.program_name,
+                                    'Lien vers la fiche formation': ''
+                                })
+                                return (
+                                    <motion.div
+                                        key={wish.id}
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        style={{
+                                            background: 'var(--bg-primary)',
+                                            padding: '1.5rem',
+                                            borderRadius: 'var(--radius-lg)',
+                                            border: '1px solid var(--border)',
+                                            display: 'flex',
+                                            justifyContent: 'space-between',
+                                            alignItems: 'flex-start',
+                                            gap: '1.5rem',
+                                            flexWrap: 'wrap',
+                                            transition: 'all 0.3s ease'
                                         }}
                                         onMouseEnter={(e) => {
-                                            e.currentTarget.style.background = 'var(--error)'
-                                            e.currentTarget.style.borderColor = 'var(--error)'
-                                            e.currentTarget.style.color = 'white'
+                                            e.currentTarget.style.background = 'var(--bg-secondary)'
+                                            e.currentTarget.style.borderColor = 'var(--primary)'
+                                            e.currentTarget.style.boxShadow = 'var(--shadow-sm)'
                                         }}
                                         onMouseLeave={(e) => {
-                                            e.currentTarget.style.background = 'rgba(239, 68, 68, 0.2)'
-                                            e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.3)'
-                                            e.currentTarget.style.color = 'var(--error-light)'
+                                            e.currentTarget.style.background = 'var(--bg-primary)'
+                                            e.currentTarget.style.borderColor = 'var(--border)'
+                                            e.currentTarget.style.transform = 'translateY(0)'
+                                            e.currentTarget.style.boxShadow = 'none'
                                         }}
                                     >
-                                        Supprimer
-                                    </button>
-                                </motion.div>
-                            )
-                        })}
+                                        <div style={{ flex: 1 }}>
+                                            <div style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                                <span className="badge" style={{
+                                                    background: 'var(--primary)',
+                                                    color: 'white',
+                                                    border: 'none'
+                                                }}>
+                                                    Vœu {index + 1}
+                                                </span>
+                                            </div>
+                                            <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', color: 'var(--text-primary)' }}>
+                                                {wish.school_name}
+                                            </h4>
+                                            <p style={{ margin: '0 0 0.5rem 0', color: 'var(--primary-light)', fontSize: '0.95rem', fontWeight: 500 }}>
+                                                {wish.program_name}
+                                            </p>
+                                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                                                {wish.city}
+                                            </p>
+                                        </div>
+                                        <div style={{ textAlign: 'center', minWidth: '120px' }}>
+                                            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                                Compatibilité
+                                            </p>
+                                            <p style={{
+                                                margin: '0.5rem 0 0 0',
+                                                fontSize: '1.75rem',
+                                                fontWeight: 700,
+                                                color: compatibility !== null && compatibility >= 70 ? 'var(--success-light)' :
+                                                    compatibility !== null && compatibility >= 50 ? 'var(--primary-light)' :
+                                                        compatibility !== null ? 'var(--warning)' : 'var(--text-tertiary)'
+                                            }}>
+                                                {compatibility !== null ? `${compatibility}%` : '—'}
+                                            </p>
+                                        </div>
+                                        <button
+                                            onClick={() => deleteWish(wish.id)}
+                                            style={{
+                                                padding: '0.625rem 1rem',
+                                                fontSize: '0.875rem',
+                                                background: 'rgba(239, 68, 68, 0.2)',
+                                                border: '1px solid rgba(239, 68, 68, 0.3)',
+                                                borderRadius: 'var(--radius-lg)',
+                                                color: 'var(--error-light)',
+                                                cursor: 'pointer',
+                                                fontWeight: '600',
+                                                transition: 'all 0.2s ease',
+                                                whiteSpace: 'nowrap'
+                                            }}
+                                            onMouseEnter={(e) => {
+                                                e.currentTarget.style.background = 'var(--error)'
+                                                e.currentTarget.style.borderColor = 'var(--error)'
+                                                e.currentTarget.style.color = 'white'
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                e.currentTarget.style.background = 'rgba(239, 68, 68, 0.2)'
+                                                e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.3)'
+                                                e.currentTarget.style.color = 'var(--error-light)'
+                                            }}
+                                        >
+                                            Supprimer
+                                        </button>
+                                    </motion.div>
+                                )
+                            })}
                         </div>
                     </div>
                 )}

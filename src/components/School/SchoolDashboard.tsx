@@ -64,10 +64,10 @@ export default function SchoolDashboard() {
                 throw wishesError
             }
 
-         
+
             let filteredWishes = wishesData || []
             if (adminSchoolName) {
-                filteredWishes = filteredWishes.filter(wish => 
+                filteredWishes = filteredWishes.filter(wish =>
                     schoolNameMatches(wish.school_name, adminSchoolName)
                 )
             }
@@ -84,14 +84,14 @@ export default function SchoolDashboard() {
 
                     let studentEmail = `Étudiant ${userId.substring(0, 8)}...`
                     let studentName = studentEmail
-                    
+
                     try {
                         const { data: profileData } = await supabase
                             .from('user_profiles')
                             .select('email, full_name')
                             .eq('id', userId)
                             .single()
-                        
+
                         if (profileData) {
                             if (profileData.email) studentEmail = profileData.email
                             if (profileData.full_name) studentName = profileData.full_name
@@ -119,7 +119,7 @@ export default function SchoolDashboard() {
             )
 
             setStudents(studentsData)
-            
+
             if (studentsData.length === 0) {
                 console.log('Aucun étudiant avec des vœux trouvé')
             } else {
@@ -128,12 +128,12 @@ export default function SchoolDashboard() {
         } catch (error: any) {
             console.error('Erreur lors du chargement des données:', error)
             let errorMessage = 'Erreur: ' + error.message
-            
+
             if (error.message.includes('permission') || error.message.includes('policy') || error.message.includes('RLS')) {
                 errorMessage = 'erreur'
-                              
+
             }
-            
+
             alert(errorMessage)
         } finally {
             setLoading(false)
@@ -142,14 +142,14 @@ export default function SchoolDashboard() {
 
     const updateWishStatus = async (wishId: number, status: 'pending' | 'accepted' | 'rejected') => {
         try {
-       
+
             if (adminSchoolName) {
                 const { data: wishData } = await supabase
                     .from('wishes')
                     .select('school_name')
                     .eq('id', wishId)
                     .single()
-                
+
                 if (wishData && !schoolNameMatches(wishData.school_name, adminSchoolName)) {
                     alert('Erreur')
                     return
@@ -182,10 +182,10 @@ export default function SchoolDashboard() {
 
     const filteredStudents = useMemo(() => {
         return students.filter(student => {
-            const matchesSearch = searchTerm === '' || 
+            const matchesSearch = searchTerm === '' ||
                 student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 student.email.toLowerCase().includes(searchTerm.toLowerCase())
-            
+
             if (!matchesSearch) return false
 
             if (statusFilter !== 'all') {
@@ -214,23 +214,23 @@ export default function SchoolDashboard() {
     return (
         <div className="school-dashboard">
             <h1>Administration{adminSchoolName && ` - ${adminSchoolName.charAt(0).toUpperCase() + adminSchoolName.slice(1)}`}</h1>
-            <p style={{ 
-                fontSize: '0.9375rem', 
-                color: 'var(--text-secondary)', 
+            <p style={{
+                fontSize: '0.9375rem',
+                color: 'var(--text-secondary)',
                 margin: '0 0 2rem 0'
             }}>
-                {adminSchoolName 
+                {adminSchoolName
                     ? `Gestion des candidatures pour ${adminSchoolName.charAt(0).toUpperCase() + adminSchoolName.slice(1)}`
                     : 'Gestion des candidatures - Vue globale'}
             </p>
 
-            <div style={{ 
-                display: 'grid', 
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
+            <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                 gap: '1rem',
                 marginBottom: '2rem'
             }}>
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
@@ -242,7 +242,7 @@ export default function SchoolDashboard() {
                     <div className="stat-value">{stats.totalStudents}</div>
                     <div className="stat-label">Étudiants</div>
                 </motion.div>
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
@@ -254,7 +254,7 @@ export default function SchoolDashboard() {
                     <div className="stat-value">{stats.totalWishes}</div>
                     <div className="stat-label">Total des vœux</div>
                 </motion.div>
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
@@ -266,7 +266,7 @@ export default function SchoolDashboard() {
                     <div className="stat-value">{stats.pending}</div>
                     <div className="stat-label">En attente</div>
                 </motion.div>
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
@@ -278,7 +278,7 @@ export default function SchoolDashboard() {
                     <div className="stat-value">{stats.accepted}</div>
                     <div className="stat-label">Acceptés</div>
                 </motion.div>
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 }}
@@ -293,23 +293,23 @@ export default function SchoolDashboard() {
             </div>
 
             <div className="glass-card" style={{ marginBottom: '1.5rem' }}>
-                <div style={{ 
-                    display: 'flex', 
-                    gap: '1rem', 
+                <div style={{
+                    display: 'flex',
+                    gap: '1rem',
                     flexWrap: 'wrap',
                     alignItems: 'center'
                 }}>
                     <div style={{ flex: 1, minWidth: '300px' }}>
-                        <input 
-                            type="text" 
-                            placeholder="Rechercher un étudiant par nom ou email..." 
-                            value={searchTerm} 
-                            onChange={(e) => setSearchTerm(e.target.value)} 
-                            style={{ 
+                        <input
+                            type="text"
+                            placeholder="Rechercher un étudiant par nom ou email..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            style={{
                                 width: '100%',
                                 padding: '0.875rem 1.25rem',
                                 fontSize: '1rem'
-                            }} 
+                            }}
                         />
                     </div>
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -328,9 +328,9 @@ export default function SchoolDashboard() {
                                     transition: 'all 0.15s ease'
                                 }}
                             >
-                                {f === 'all' ? 'Tous' : 
-                                 f === 'pending' ? 'En attente' :
-                                 f === 'accepted' ? 'Acceptés' : 'Refusés'}
+                                {f === 'all' ? 'Tous' :
+                                    f === 'pending' ? 'En attente' :
+                                        f === 'accepted' ? 'Acceptés' : 'Refusés'}
                             </button>
                         ))}
                     </div>
@@ -351,8 +351,8 @@ export default function SchoolDashboard() {
                     <p style={{ color: 'var(--text-secondary)' }}>Chargement des données...</p>
                 </div>
             ) : filteredStudents.length === 0 ? (
-                <div className="glass-card" style={{ 
-                    textAlign: 'center', 
+                <div className="glass-card" style={{
+                    textAlign: 'center',
                     padding: '4rem',
                     background: 'var(--bg-primary)',
                 }}>
@@ -366,16 +366,16 @@ export default function SchoolDashboard() {
                         const pendingCount = student.wishes.filter(w => !w.status || w.status === 'pending').length
                         const acceptedCount = student.wishes.filter(w => w.status === 'accepted').length
                         const rejectedCount = student.wishes.filter(w => w.status === 'rejected').length
-                        
+
                         return (
-                            <motion.div 
+                            <motion.div
                                 key={student.user_id}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: index * 0.05 }}
-                        className="glass-card student-card"
-                        onClick={() => setSelectedStudent(student)}
-                        style={{ cursor: 'pointer', borderRadius: 'var(--radius-md)' }}
+                                className="glass-card student-card"
+                                onClick={() => setSelectedStudent(student)}
+                                style={{ cursor: 'pointer', borderRadius: 'var(--radius-md)' }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1.5rem', flexWrap: 'wrap' }}>
                                     <div style={{ flex: 1, minWidth: '300px' }}>
@@ -404,19 +404,19 @@ export default function SchoolDashboard() {
                                             </div>
                                         </div>
                                         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-                                            <div                                                 style={{ 
-                                                    padding: '0.5rem 1rem', 
-                                                    background: 'var(--bg-secondary)', 
-                                                    borderRadius: 'var(--radius-md)',
-                                                    border: '1px solid var(--border)'
-                                                }}>
+                                            <div style={{
+                                                padding: '0.5rem 1rem',
+                                                background: 'var(--bg-secondary)',
+                                                borderRadius: 'var(--radius-md)',
+                                                border: '1px solid var(--border)'
+                                            }}>
                                                 <span style={{ fontSize: '0.875rem', color: 'var(--text-tertiary)' }}>Total: </span>
                                                 <strong style={{ color: 'var(--text-primary)' }}>{student.wishes.length} vœu{student.wishes.length > 1 ? 'x' : ''}</strong>
                                             </div>
                                             {pendingCount > 0 && (
-                                                <div style={{ 
-                                                    padding: '0.5rem 1rem', 
-                                                    background: 'var(--bg-secondary)', 
+                                                <div style={{
+                                                    padding: '0.5rem 1rem',
+                                                    background: 'var(--bg-secondary)',
                                                     borderRadius: 'var(--radius-md)',
                                                     border: '1px solid var(--warning)'
                                                 }}>
@@ -425,9 +425,9 @@ export default function SchoolDashboard() {
                                                 </div>
                                             )}
                                             {acceptedCount > 0 && (
-                                                <div style={{ 
-                                                    padding: '0.5rem 1rem', 
-                                                    background: 'var(--bg-secondary)', 
+                                                <div style={{
+                                                    padding: '0.5rem 1rem',
+                                                    background: 'var(--bg-secondary)',
                                                     borderRadius: 'var(--radius-md)',
                                                     border: '1px solid var(--success)'
                                                 }}>
@@ -436,9 +436,9 @@ export default function SchoolDashboard() {
                                                 </div>
                                             )}
                                             {rejectedCount > 0 && (
-                                                <div style={{ 
-                                                    padding: '0.5rem 1rem', 
-                                                    background: 'var(--bg-secondary)', 
+                                                <div style={{
+                                                    padding: '0.5rem 1rem',
+                                                    background: 'var(--bg-secondary)',
                                                     borderRadius: 'var(--radius-md)',
                                                     border: '1px solid var(--error)'
                                                 }}>
@@ -466,11 +466,11 @@ export default function SchoolDashboard() {
             )}
 
             {selectedStudent && (
-                <div 
+                <div
                     className="modal-overlay"
                     onClick={() => setSelectedStudent(null)}
                 >
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         className="modal-content"
@@ -493,15 +493,15 @@ export default function SchoolDashboard() {
                                     padding: '0.5rem'
                                 }}
                             >
-                                ✕
+                                X
                             </button>
                         </div>
 
                         {selectedStudent.grades.length > 0 && (
                             <div style={{ marginBottom: '2rem' }}>
                                 <h3 style={{ marginBottom: '1rem', color: 'var(--text-primary)' }}>Notes de l'étudiant</h3>
-                                <div style={{ 
-                                    maxHeight: '200px', 
+                                <div style={{
+                                    maxHeight: '200px',
                                     overflowY: 'auto',
                                     background: 'var(--bg-secondary)',
                                     borderRadius: 'var(--radius-sm)',
@@ -511,7 +511,7 @@ export default function SchoolDashboard() {
                                     gap: '0.75rem'
                                 }}>
                                     {selectedStudent.grades.map((grade: any, idx: number) => (
-                                        <div 
+                                        <div
                                             key={idx}
                                             style={{
                                                 padding: '0.75rem',
@@ -523,8 +523,8 @@ export default function SchoolDashboard() {
                                             <div style={{ fontSize: '0.875rem', color: 'var(--text-tertiary)', marginBottom: '0.25rem' }}>
                                                 {grade.subject}
                                             </div>
-                                            <div style={{ 
-                                                color: 'var(--primary)', 
+                                            <div style={{
+                                                color: 'var(--primary)',
                                                 fontSize: '1.1rem',
                                                 fontWeight: 600
                                             }}>
@@ -542,17 +542,16 @@ export default function SchoolDashboard() {
                             </h3>
                             <div style={{ display: 'grid', gap: '1rem' }}>
                                 {selectedStudent.wishes.map((wish) => (
-                                    <div 
+                                    <div
                                         key={wish.id}
                                         style={{
                                             padding: '1.5rem',
                                             background: 'var(--bg-primary)',
                                             borderRadius: 'var(--radius-md)',
-                                            border: `1px solid ${
-                                                wish.status === 'accepted' ? 'var(--success)' :
-                                                wish.status === 'rejected' ? 'var(--error)' :
-                                                'var(--warning)'
-                                            }`,
+                                            border: `1px solid ${wish.status === 'accepted' ? 'var(--success)' :
+                                                    wish.status === 'rejected' ? 'var(--error)' :
+                                                        'var(--warning)'
+                                                }`,
                                             display: 'flex',
                                             justifyContent: 'space-between',
                                             alignItems: 'flex-start',
@@ -563,20 +562,20 @@ export default function SchoolDashboard() {
                                     >
                                         <div style={{ flex: 1, minWidth: '300px' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                                                <span className="badge" style={{ 
+                                                <span className="badge" style={{
                                                     background: wish.status === 'accepted' ? 'var(--success)' :
-                                                               wish.status === 'rejected' ? 'var(--error)' :
-                                                               'var(--warning)',
+                                                        wish.status === 'rejected' ? 'var(--error)' :
+                                                            'var(--warning)',
                                                     color: 'white',
                                                     border: 'none'
                                                 }}>
                                                     {wish.status === 'accepted' ? 'Accepté' :
-                                                     wish.status === 'rejected' ? 'Refusé' :
-                                                     'En attente'}
+                                                        wish.status === 'rejected' ? 'Refusé' :
+                                                            'En attente'}
                                                 </span>
-                                                <span style={{ 
-                                                    fontSize: '0.875rem', 
-                                                    color: 'var(--text-tertiary)' 
+                                                <span style={{
+                                                    fontSize: '0.875rem',
+                                                    color: 'var(--text-tertiary)'
                                                 }}>
                                                     {new Date(wish.created_at).toLocaleDateString('fr-FR')}
                                                 </span>
@@ -634,9 +633,9 @@ export default function SchoolDashboard() {
                             </div>
                         </div>
 
-                        <div style={{ 
-                            marginTop: '2rem', 
-                            paddingTop: '2rem', 
+                        <div style={{
+                            marginTop: '2rem',
+                            paddingTop: '2rem',
                             borderTop: '1px solid var(--border)',
                             display: 'flex',
                             justifyContent: 'flex-end'
