@@ -6,11 +6,12 @@ import Signup from './components/Auth/Signup'
 import GradeForm from './components/GradeForm'
 import SchoolSelector from './components/SchoolSelector'
 import SchoolDashboard from './components/School/SchoolDashboard'
+import AlgorithmPage from './components/AlgorithmPage'
 import './App.css'
 
 function AppContent() {
   const { user, loading, signOut, isAdmin } = useAuth()
-  const [activeTab, setActiveTab] = useState<'grades' | 'schools'>('grades')
+  const [activeTab, setActiveTab] = useState<'grades' | 'schools' | 'algorithm' | 'admin'>('grades')
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login')
 
   if (loading) {
@@ -162,7 +163,9 @@ function AppContent() {
         )}
 
         <main className="main-content">
-          {isAdmin ? (
+          {activeTab === 'algorithm' ? (
+            <AlgorithmPage onBack={() => setActiveTab(isAdmin ? 'admin' : 'grades')} />
+          ) : isAdmin ? (
             <SchoolDashboard />
           ) : (
             <motion.div
@@ -176,6 +179,24 @@ function AppContent() {
           )}
         </main>
       </div>
+
+      <footer className="app-footer">
+        <div className="footer-content">
+          <p className="footer-text">
+            - 2025 ParcourStup 
+          </p>
+          <a 
+            href="#" 
+            className="footer-link"
+            onClick={(e) => {
+              e.preventDefault()
+              setActiveTab('algorithm')
+            }}
+          >
+            En savoir plus sur l'algorithme
+          </a>
+        </div>
+      </footer>
     </div>
   )
 }

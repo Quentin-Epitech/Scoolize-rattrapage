@@ -14,6 +14,15 @@ interface School {
     'Nom long de la formation': string
     'Lien vers la fiche formation': string
     'Localisation'?: string
+    'Types d\'établissement'?: string
+    'Types de formation'?: string
+    'Mentions/Spécialités'?: string
+    'Formations en apprentissage'?: string
+    'Internat'?: string
+    'Aménagement'?: string
+    'Région'?: string
+    'Site internet de l\'établissement'?: string
+    'Informations complémentaires'?: string
 }
 
 type GradeRow = {
@@ -368,9 +377,8 @@ export default function SchoolSelector() {
                                 borderRadius: 'var(--radius-lg)',
                                 border: `1.5px solid ${isSelected ? 'var(--success)' : 'var(--border)'}`,
                                 display: 'flex',
-                                justifyContent: 'space-between',
-                                alignItems: 'center',
-                                gap: '1.5rem',
+                                flexDirection: 'column',
+                                gap: '1rem',
                                 transition: 'all 0.15s ease',
                                 position: 'relative'
                             }}
@@ -390,50 +398,130 @@ export default function SchoolSelector() {
                                 }
                             }}
                         >
-                            <div style={{ flex: 1 }}>
-                                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', color: 'var(--text-primary)' }}>
-                                    {school['Nom de l\'établissement']}
-                                </h3>
-                                <p style={{ margin: '0 0 0.5rem 0', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                                    {school['Nom long de la formation']}
-                                </p>
-                                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                                    {school['Commune']} ({school['Département']})
-                                </p>
-                            </div>
-                            <div style={{
-                                textAlign: 'center',
-                                marginRight: '1rem',
-                                minWidth: '100px'
-                            }}>
-                                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                                    Compatibilité
-                                </p>
-                                <p style={{
-                                    margin: '0.5rem 0 0 0',
-                                    fontSize: '1.75rem',
-                                    fontWeight: '700',
-                                    color: compatibility !== null && compatibility >= 70 ? 'var(--success-light)' :
-                                        compatibility !== null && compatibility >= 50 ? 'var(--primary-light)' :
-                                            compatibility !== null ? 'var(--warning)' : 'var(--text-tertiary)'
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1.5rem' }}>
+                                <div style={{ flex: 1 }}>
+                                    <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', color: 'var(--text-primary)' }}>
+                                        {school['Nom de l\'établissement']}
+                                    </h3>
+                                    <p style={{ margin: '0 0 0.5rem 0', color: 'var(--text-secondary)', fontSize: '0.95rem', fontWeight: 500 }}>
+                                        {school['Nom long de la formation']}
+                                    </p>
+                                    <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                                        {school['Commune']} ({school['Département']}){school['Région'] ? ` • ${school['Région']}` : ''}
+                                    </p>
+                                    
+                                    {/* Badges d'informations */}
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                                        {school['Types d\'établissement'] && (
+                                            <span className="badge" style={{
+                                                fontSize: '0.75rem',
+                                                background: school['Types d\'établissement']?.includes('Public') ? 'rgba(46, 125, 50, 0.15)' : 'rgba(156, 39, 176, 0.15)',
+                                                color: school['Types d\'établissement']?.includes('Public') ? 'var(--success-light)' : 'var(--primary-light)',
+                                                border: 'none'
+                                            }}>
+                                                {school['Types d\'établissement']}
+                                            </span>
+                                        )}
+                                        {school['Types de formation'] && (
+                                            <span className="badge" style={{
+                                                fontSize: '0.75rem',
+                                                background: 'rgba(33, 150, 243, 0.15)',
+                                                color: 'var(--primary-light)',
+                                                border: 'none'
+                                            }}>
+                                                {school['Types de formation']}
+                                            </span>
+                                        )}
+                                        {school['Formations en apprentissage'] && (
+                                            <span className="badge" style={{
+                                                fontSize: '0.75rem',
+                                                background: 'rgba(255, 152, 0, 0.15)',
+                                                color: 'var(--warning)',
+                                                border: 'none'
+                                            }}>
+                                                Apprentissage
+                                            </span>
+                                        )}
+                                        {school['Internat'] && (
+                                            <span className="badge" style={{
+                                                fontSize: '0.75rem',
+                                                background: 'rgba(76, 175, 80, 0.15)',
+                                                color: 'var(--success-light)',
+                                                border: 'none'
+                                            }}>
+                                                Internat
+                                            </span>
+                                        )}
+                                        {school['Aménagement'] && (
+                                            <span className="badge" style={{
+                                                fontSize: '0.75rem',
+                                                background: 'rgba(156, 39, 176, 0.15)',
+                                                color: 'var(--primary-light)',
+                                                border: 'none'
+                                            }}>
+                                                {school['Aménagement']}
+                                            </span>
+                                        )}
+                                    </div>
+
+                                 
+                                    {(() => {
+                                        const mentions = school['Mentions/Spécialités']
+                     
+                                        const mentionsFiltrees = mentions && !mentions.includes('DE - Diplôme d\'Etablissement') ? mentions : null
+                                        
+                                        if (!mentionsFiltrees) return null
+                                        
+                                        return (
+                                            <div style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                                                <p style={{ margin: 0 }}>
+                                                    <strong style={{ color: 'var(--text-secondary)' }}>Spécialité :</strong> {mentionsFiltrees}
+                                                </p>
+                                            </div>
+                                        )
+                                    })()}
+                                </div>
+                                
+                                <div style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'flex-end',
+                                    gap: '1rem'
                                 }}>
-                                    {compatibility !== null ? `${compatibility}%` : '—'}
-                                </p>
+                                    <div style={{
+                                        textAlign: 'center',
+                                        minWidth: '100px'
+                                    }}>
+                                        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                            Compatibilité
+                                        </p>
+                                        <p style={{
+                                            margin: '0.5rem 0 0 0',
+                                            fontSize: '1.75rem',
+                                            fontWeight: '700',
+                                            color: compatibility !== null && compatibility >= 70 ? 'var(--success-light)' :
+                                                compatibility !== null && compatibility >= 50 ? 'var(--primary-light)' :
+                                                    compatibility !== null ? 'var(--warning)' : 'var(--text-tertiary)'
+                                        }}>
+                                            {compatibility !== null ? `${compatibility}%` : '—'}
+                                        </p>
+                                    </div>
+                                    <button
+                                        className="btn-secondary"
+                                        onClick={() => toggleSelection(school)}
+                                        style={{
+                                            background: isSelected ? 'var(--success)' : 'transparent',
+                                            borderColor: isSelected ? 'var(--success)' : 'var(--border)',
+                                            color: isSelected ? 'white' : 'var(--text-secondary)',
+                                            whiteSpace: 'nowrap',
+                                            padding: '0.75rem 1.5rem',
+                                            fontWeight: 600
+                                        }}
+                                    >
+                                        {isSelected ? 'Sélectionné' : 'Choisir'}
+                                    </button>
+                                </div>
                             </div>
-                            <button
-                                className="btn-secondary"
-                                onClick={() => toggleSelection(school)}
-                                style={{
-                                    background: isSelected ? 'var(--success)' : 'transparent',
-                                    borderColor: isSelected ? 'var(--success)' : 'var(--border)',
-                                    color: isSelected ? 'white' : 'var(--text-secondary)',
-                                    whiteSpace: 'nowrap',
-                                    padding: '0.75rem 1.5rem',
-                                    fontWeight: 600
-                                }}
-                            >
-                                {isSelected ? 'Sélectionné' : 'Choisir'}
-                            </button>
                         </motion.div>
                     )
                 })}
